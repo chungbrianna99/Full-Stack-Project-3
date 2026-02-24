@@ -44,7 +44,7 @@ The following **additional** features are implemented:
 ## Video Walkthrough
 
 Screenshot 1:
-[Scrrenshot](Scrrenshot1.gif)
+![Scrrenshot](Scrrenshot1.gif)
 
 <!-- Replace this with whatever GIF tool you used! -->
 GIF created with ...  
