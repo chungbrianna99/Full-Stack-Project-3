@@ -45,6 +45,17 @@ body {
   margin: 0;
 }
 
+.app-streaks {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+.app-streak--current { color: #0e7490; }
+.app-streak--longest { color: #059669; }
+
 .app-main {
   display: flex;
   flex-direction: column;
@@ -56,6 +67,42 @@ body {
   padding-left: 0.5rem;
 }
 
+.app-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 520px;
+  align-self: flex-start;
+}
+
+.app-btn {
+  padding: 0.6rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.app-btn:hover {
+  transform: translateY(-1px);
+}
+
+.app-btn--shuffle {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(139, 92, 246, 0.35);
+}
+
+.app-btn--master {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.35);
+}
+
 .app-nav {
   display: flex;
   align-items: center;
@@ -63,7 +110,7 @@ body {
   gap: 1.5rem;
   width: 100%;
   max-width: 520px;
-  margin-top: 1.5rem;
+  margin-top: 1rem;
   align-self: flex-start;
 }
 
@@ -106,6 +153,59 @@ body {
   opacity: 0.45;
   cursor: not-allowed;
   transform: none;
+}
+
+.app-all-mastered {
+  width: 100%;
+  max-width: 520px;
+  padding: 2rem;
+  text-align: left;
+  background: rgba(30, 41, 59, 0.6);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.app-all-mastered-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+  color: #e2e8f0;
+}
+
+.app-all-mastered-desc {
+  font-size: 0.95rem;
+  color: #94a3b8;
+  margin: 0 0 1.25rem;
+}
+
+.app-mastered-list h3,
+.app-mastered-summary h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  color: #cbd5e1;
+}
+
+.app-mastered-list ul,
+.app-mastered-summary ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #94a3b8;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.app-mastered-summary {
+  width: 100%;
+  max-width: 520px;
+  margin-top: 1.5rem;
+  padding: 1rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: left;
+}
+
+.app-mastered-summary h3 {
+  margin-bottom: 0.5rem;
 }
 
 .app-footer {
