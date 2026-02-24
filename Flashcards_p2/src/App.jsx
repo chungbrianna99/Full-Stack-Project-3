@@ -1,33 +1,57 @@
 import { useState, useCallback } from 'react';
 import { cardSet } from './assets/data/pharmacologyCards';
 import Flashcard from './assets/components/Flashcard';
+import GuessInput from './assets/components/GuessInput';
 import './App.css';
 
-function getRandomIndex(length) {
-  return Math.floor(Math.random() * length);
+function normalizeAnswer(text) {
+  if (typeof text !== 'string') return '';
+  return text.trim().toLowerCase();
+}
+
+function checkGuess(guess, answer) {
+  const g = normalizeAnswer(guess);
+  const a = normalizeAnswer(answer);
+  if (!g) return false;
+  return g === a || a.includes(g);
 }
 
 function App() {
   const { title, description, cards } = cardSet;
   const totalCards = cards.length;
 
-  const [currentIndex, setCurrentIndex] = useState(() => getRandomIndex(totalCards));
+  const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
+  const [guess, setGuess] = useState('');
+  const [feedback, setFeedback] = useState(null);
 
   const currentCard = cards[currentIndex];
+  const isFirstCard = currentIndex === 0;
+  const isLastCard = currentIndex === totalCards - 1;
 
   const handleFlip = useCallback(() => {
     setIsFlipped((prev) => !prev);
   }, []);
 
-  const handleNext = useCallback(() => {
-    let nextIndex = getRandomIndex(totalCards);
-    // Avoid showing the same card if there's more than one
-    if (totalCards > 1 && nextIndex === currentIndex) {
-      nextIndex = (nextIndex + 1) % totalCards;
-    }
-    setCurrentIndex(nextIndex);
+  const handleSubmitGuess = useCallback(() => {
+    const correct = checkGuess(guess, currentCard.answer);
+    setFeedback(correct ? 'correct' : 'incorrect');
+  }, [guess, currentCard.answer]);
+
+  const goPrev = useCallback(() => {
+    if (currentIndex <= 0) return;
+    setCurrentIndex((i) => i - 1);
     setIsFlipped(false);
+    setGuess('');
+    setFeedback(null);
+  }, [currentIndex]);
+
+  const goNext = useCallback(() => {
+    if (currentIndex >= totalCards - 1) return;
+    setCurrentIndex((i) => i + 1);
+    setIsFlipped(false);
+    setGuess('');
+    setFeedback(null);
   }, [currentIndex, totalCards]);
 
   return (
@@ -52,9 +76,36 @@ function App() {
           isFlipped={isFlipped}
           onFlip={handleFlip}
         />
-        <button type="button" className="app-next" onClick={handleNext}>
-          Next Card
-        </button>
+        <GuessInput
+          value={guess}
+          onChange={setGuess}
+          onSubmit={handleSubmitGuess}
+          feedback={feedback}
+          disabled={feedback !== null}
+        />
+        <div className="app-nav">
+          <button
+            type="button"
+            className="app-nav-btn app-nav-btn--prev"
+            onClick={goPrev}
+            disabled={isFirstCard}
+            aria-label="Previous card"
+          >
+            Back
+          </button>
+          <span className="app-nav-position">
+            {currentIndex + 1} / {totalCards}
+          </span>
+          <button
+            type="button"
+            className="app-nav-btn app-nav-btn--next"
+            onClick={goNext}
+            disabled={isLastCard}
+            aria-label="Next card"
+          >
+            Next
+          </button>
+        </div>
       </main>
 
       <footer className="app-footer">
