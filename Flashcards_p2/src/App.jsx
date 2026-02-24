@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react';
-import { cardSet } from './data/pharmacologyCards';
-import Flashcard from './components/Flashcard';
+import { cardSet } from './assets/data/pharmacologyCards';
+import Flashcard from './assets/components/Flashcard';
 import './App.css';
 
 function getRandomIndex(length) {
