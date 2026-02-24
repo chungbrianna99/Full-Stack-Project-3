@@ -1,0 +1,102 @@
+// Pharmacology flashcard set: list of card pairs (question / answer)
+// Optional category used for stretch: different visual styles per category
+
+export const cardSet = {
+  title: "Pharmacology Essentials",
+  description: "Key drug classes, mechanisms, and clinical uses for study and review.",
+  cards: [
+    {
+      question: "What is the mechanism of ACE inhibitors?",
+      answer: "They block angiotensin-converting enzyme, reducing angiotensin II and lowering blood pressure.",
+      category: "Antihypertensives",
+      difficulty: "Easy",
+      subject: "Pharmacology",
+      questionImage: "/images/antihypertensives.svg",
+    },
+    {
+      question: "What drug class is metformin?",
+      answer: "Biguanide — first-line oral medication for type 2 diabetes; decreases hepatic glucose production.",
+      category: "Diabetes",
+      difficulty: "Easy",
+      subject: "Pharmacology",
+      questionImage: "/images/diabetes.svg",
+    },
+    {
+      question: "How do beta-blockers affect the heart?",
+      answer: "They block β-adrenergic receptors, reducing heart rate, contractility, and cardiac output.",
+      category: "Antihypertensives",
+      difficulty: "Medium",
+      subject: "Pharmacology",
+    },
+    {
+      question: "What is the primary use of warfarin?",
+      answer: "Anticoagulation to prevent and treat blood clots (e.g., DVT, atrial fibrillation).",
+      category: "Anticoagulants",
+      difficulty: "Medium",
+      subject: "Pharmacology",
+    },
+    {
+      question: "What enzyme do NSAIDs inhibit?",
+      answer: "Cyclooxygenase (COX) — reducing prostaglandin synthesis and thus pain and inflammation.",
+      category: "Analgesics",
+      difficulty: "Easy",
+      subject: "Pharmacology",
+    },
+    {
+      question: "What is the mechanism of proton pump inhibitors (PPIs)?",
+      answer: "They irreversibly inhibit H+/K+ ATPase in gastric parietal cells, reducing acid secretion.",
+      category: "GI",
+      difficulty: "Medium",
+      subject: "Pharmacology",
+    },
+    {
+      question: "Which drug class includes amoxicillin?",
+      answer: "Penicillin-type antibiotic; often used for respiratory, ear, and urinary tract infections.",
+      category: "Antibiotics",
+      difficulty: "Easy",
+      subject: "Pharmacology",
+      questionImage: "/images/antibiotics.svg",
+    },
+    {
+      question: "What do statins do?",
+      answer: "They inhibit HMG-CoA reductase, lowering LDL cholesterol and reducing cardiovascular risk.",
+      category: "Lipid-lowering",
+      difficulty: "Medium",
+      subject: "Pharmacology",
+      questionImage: "/images/lipid.svg",
+    },
+    {
+      question: "How do SSRIs work?",
+      answer: "Selective serotonin reuptake inhibitors block reuptake of serotonin in the synapse.",
+      category: "Psychiatric",
+      difficulty: "Medium",
+      subject: "Pharmacology",
+    },
+    {
+      question: "What is the reversal agent for opioid overdose?",
+      answer: "Naloxone — an opioid antagonist that competes at opioid receptors.",
+      category: "Emergency",
+      difficulty: "Easy",
+      subject: "Pharmacology",
+      questionImage: "/images/emergency.svg",
+    },
+    // Example cards with images (questionImage or answerImage). These use remote URLs
+    {
+      question: "Identify this organelle:",
+      questionImage: "/images/organelle.svg",
+      answer: "Mitochondrion — the cell's powerhouse.",
+      category: "Cell Biology",
+      difficulty: "Easy",
+      subject: "Biology",
+    },
+    {
+      question: "What does this chemical structure represent?",
+      questionImage: "/images/structure.svg",
+      answerImage: "/images/structure.svg",
+      answer: "This is a generic aromatic ring structure (example).",
+      category: "Organic Chemistry",
+      difficulty: "Hard",
+      subject: "Chemistry",
+    },
+  ],
+};

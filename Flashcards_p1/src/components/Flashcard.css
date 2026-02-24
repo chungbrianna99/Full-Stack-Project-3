@@ -1,0 +1,144 @@
+/* Card flip: front/back with 3D transform */
+.flashcard {
+  perspective: 1200px;
+  position: relative;
+  z-index: 1;
+  cursor: pointer;
+  /* increase minimum to accommodate image + text so layout pushes the button down */
+  min-height: 340px;
+  width: 100%;
+  max-width: 520px;
+  margin: 0; /* remove auto centering so card can align left */
+  align-self: flex-start;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  min-height: 220px;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.flashcard-inner--flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  position: absolute;
+  width: 100%;
+  min-height: 220px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 16px;
+  padding: 2rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: box-shadow 0.2s ease;
+}
+
+.flashcard:hover .flashcard-face {
+  box-shadow:
+    0 14px 50px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.flashcard-face--front {
+  background: linear-gradient(145deg, rgba(45,55,72,0.6) 0%, rgba(26,32,44,0.6) 100%);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.flashcard-face--back {
+  background: linear-gradient(145deg, rgba(35,78,82,0.6) 0%, rgba(40,94,97,0.6) 100%);
+  color: #e6fffa;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.flashcard-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  opacity: 0.8;
+  margin-bottom: 0.75rem;
+}
+
+.flashcard-text {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.55;
+  font-weight: 500;
+  max-width: 100%;
+}
+
+/* media (images) inside cards */
+.flashcard-media {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+}
+.flashcard-media img {
+  max-width: 100%;
+  /* restrict image height so it won't push content outside the card's visible area */
+  max-height: 160px;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+}
+
+/* Subject-based accents */
+.flashcard-subject--biology .flashcard-face--front { box-shadow: 0 8px 30px rgba(34,197,94,0.12); }
+.flashcard-subject--chemistry .flashcard-face--front { box-shadow: 0 8px 30px rgba(59,130,246,0.12); }
+.flashcard-subject--physics .flashcard-face--front { box-shadow: 0 8px 30px rgba(234,179,8,0.12); }
+.flashcard-subject--earth-science .flashcard-face--front { box-shadow: 0 8px 30px rgba(16,185,129,0.12); }
+
+/* Difficulty indicators */
+.flashcard-difficulty--easy { border-left: 6px solid rgba(34,197,94,0.6); }
+.flashcard-difficulty--medium { border-left: 6px solid rgba(234,179,8,0.7); }
+.flashcard-difficulty--hard { border-left: 6px solid rgba(239,68,68,0.8); }
+
+/* Stretch: different colors by category */
+.flashcard--antihypertensives .flashcard-face--front {
+  background: linear-gradient(145deg, rgba(44,82,130,0.6) 0%, rgba(42,67,101,0.6) 100%);
+}
+.flashcard--diabetes .flashcard-face--front {
+  background: linear-gradient(145deg, rgba(116,66,16,0.6) 0%, rgba(85,60,10,0.6) 100%);
+}
+.flashcard--anticoagulants .flashcard-face--front {
+  background: linear-gradient(145deg, rgba(116,42,42,0.6) 0%, rgba(85,51,51,0.6) 100%);
+}
+.flashcard--analgesics .flashcard-face--front {
+  background: linear-gradient(145deg, rgba(85,60,154,0.6) 0%, rgba(68,51,122,0.6) 100%);
+}
+.flashcard--gi .flashcard-face--front {
+  background: linear-gradient(145deg, rgba(39,103,73,0.6) 0%, rgba(34,84,61,0.6) 100%);
+}
+.flashcard--antibiotics .flashcard-face--front {
+  background: linear-gradient(145deg, rgba(45,55,72,0.6) 0%, rgba(26,32,44,0.6) 100%);
+}
+.flashcard--lipid-lowering .flashcard-face--front {
+  background: linear-gradient(145deg, rgba(128,90,213,0.6) 0%, rgba(107,70,193,0.6) 100%);
+}
+.flashcard--psychiatric .flashcard-face--front {
+  background: linear-gradient(145deg, rgba(183,121,31,0.6) 0%, rgba(151,90,22,0.6) 100%);
+}
+.flashcard--emergency .flashcard-face--front {
+  background: linear-gradient(145deg, rgba(197,48,48,0.6) 0%, rgba(155,44,44,0.6) 100%);
+}
+

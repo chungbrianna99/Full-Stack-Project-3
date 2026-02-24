@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0" stop-color="#ffd54a"/>
+      <stop offset="1" stop-color="#ff7043"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="#0f172a"/>
+  <g transform="translate(50,20)">
+    <ellipse cx="150" cy="100" rx="120" ry="70" fill="url(#g)" />
+    <ellipse cx="150" cy="100" rx="90" ry="50" fill="#fff3e0" opacity="0.15" />
+    <text x="150" y="110" fill="#fff" font-size="22" font-family="Arial" text-anchor="middle">Mitochondrion</text>
+  </g>
+</svg>
